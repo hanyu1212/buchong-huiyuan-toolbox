@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self' data: blob:; connect-src 'self' blob: data: https://modelscope.cn https://*.modelscope.cn https://huggingface.co https://*.huggingface.co https://*.hf.co; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="取音频、录音转文字、朗读、PDF 合并拆分、聊天备份查看。都在你自己的设备上完成，文件不上传。">
+<title>不充会员工具箱</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="js/boot.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <a class="brand" href="#home"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M3 11h26v16H3zM11 11V6h10v5M3 18h26M14 16h4v5h-4z" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>不充会员工具箱</span></a>
+  <p class="promise">文件留在这台设备上，不上传</p>
+</header>
+<div class="frame">
+  <nav class="drawers" aria-label="工具">
+    <a href="#audio">取音频</a>
+    <a href="#transcribe">转文字</a>
+    <a href="#speak">朗读</a>
+    <a href="#pdf">PDF</a>
+    <a href="#chat">聊天备份</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="boot-problem" class="notice bad" role="alert" hidden></div>
+    <section id="home" class="tool">
+      <h1><span class="nb">这些事，</span><span class="nb">自己的手机和电脑</span><span class="nb">就能做</span></h1>
+      <p class="lead">选一样，把文件放进来，拿走结果。不用注册，不用付钱。</p>
+      <ul class="index">
+        <li><a href="#audio"><b>取音频</b><span>把视频里的声音单独存出来</span><i>MP4、MOV 变 M4A、MP3、WAV</i></a></li>
+        <li><a href="#transcribe"><b>录音转文字</b><span>会议、采访、语音备忘变成带时间的文字</span><i>录音、视频变 TXT、SRT 字幕</i></a></li>
+        <li><a href="#speak"><b>朗读文字</b><span>贴一段文字，让设备念给你听</span><i>可以调快慢，从任意一句开始</i></a></li>
+        <li><a href="#pdf"><b>PDF 小工具</b><span>合并、拆分、换顺序、转方向</span><i>图片也能做成 PDF</i></a></li>
+        <li><a href="#chat"><b>聊天备份查看</b><span>翻看、搜索 DeepSeek 导出的聊天记录</span><i>ZIP 变 Markdown，或复制后接着聊</i></a></li>
+      </ul>
+    </section>
+    <section id="audio" class="tool" hidden></section>
+    <section id="transcribe" class="tool" hidden></section>
+    <section id="speak" class="tool" hidden></section>
+    <section id="pdf" class="tool" hidden></section>
+    <section id="chat" class="tool" hidden></section>
+  </main>
+</div>
+<footer class="foot">
+  <p id="offline-state">正在准备离线使用…</p>
+  <p>没有统计代码，也没有广告。只有“转文字”第一次使用时要下载语音模型。<a href="licenses.html">用到的开源软件</a></p>
+</footer>
+</body>
+</html>

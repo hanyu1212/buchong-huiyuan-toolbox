@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>用到的开源软件 · 不充会员工具箱</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+</head><body><main style="max-width:860px;margin:0 auto">
+<p><a href="./">返回工具箱</a></p><h1>用到的开源软件</h1>
+<p class="lead">这个网页能工作，靠的是下面这些开源项目。它们的文件都放在本站，没有从别处加载。本站自己写的页面和脚本使用 Apache-2.0；下面这些库仍用它们原来的许可证。</p>
+<ul class="lic">
+<li><b>Mediabunny 1.66.8</b>：读写音视频。MPL-2.0。本站这份 <code>mediabunny.min.mjs</code> 与 npm 包 1.66.8 的构建相同，没有改过。<a href="vendor/mediabunny/LICENSE">许可证</a>，<a href="https://github.com/Vanilagy/mediabunny/tree/v1.66.8">对应版本源码</a>。2026-12-24 打开该标签，其中 <code>package.json</code> 的版本是 1.66.8。</li>
+<li><b>@mediabunny/mp3-encoder 1.66.8</b>：生成 MP3。MPL-2.0。2026-12-24 修改：把文件里的引用 <code>from"mediabunny"</code> 改成 <code>from"./mediabunny.min.mjs"</code>，好让本站直接加载。修改后的文件开头有一行英文说明。重现这处修改的步骤在仓库的 <code>scripts/vendor.sh</code>。上游对应版本源码：<a href="https://github.com/Vanilagy/mediabunny/tree/v1.66.8/packages/mp3-encoder">packages/mp3-encoder @ v1.66.8</a>。2026-12-24 打开该文件，版本是 1.66.8。<a href="vendor/mediabunny/LICENSE">MPL 许可证</a>。</li>
+<li><b>LAME 3.100</b>：上面的 MP3 编码器内含 LAME，许可证是 LGPL v2（GNU Library General Public License, Version 2, June 1991），不是笼统的“LGPL”。本站使用了 LAME。LAME 被编译进 <code>mp3-encoder.min.mjs</code>，不是运行时再加载的单独库。本站没有改 LAME 源码，只改了编码器文件的一处引用路径。上游说明写这份构建来自未修改的 LAME 3.100。<a href="vendor/mediabunny/COPYING">LGPL v2 全文</a>，<a href="vendor/mediabunny/LICENSE-LAME">LAME 使用说明</a>。对应版本源码：<a href="https://sourceforge.net/projects/lame/files/lame/3.100/lame-3.100.tar.gz">lame-3.100.tar.gz</a>。2026-12-24 下载后核对，SHA-256 为 <code>ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e</code>，与上游说明一致，压缩包内是 <code>lame-3.100</code>。项目页：<a href="https://lame.sourceforge.io/">lame.sourceforge.io</a>。想换成自己改过的 LAME：用上一条里的编码器源码重新构建，按 <code>scripts/vendor.sh</code> 改那处引用路径，再替换 <code>vendor/mediabunny/mp3-encoder.min.mjs</code>，运行 <code>node scripts/gen-sw.mjs</code> 就行，本站其他代码不用动。</li>
+<li><b>@cantoo/pdf-lib 2.11.1</b>：生成 PDF。MIT。<a href="vendor/pdf-lib/LICENSE.md">许可证</a></li>
+<li><b>PDF.js 6.5.438</b>：显示 PDF 页面。Apache-2.0。<a href="vendor/pdfjs/LICENSE">许可证</a>。一起放进本站的附属文件如下，许可证原文都在各自目录里：
+  <ul>
+  <li>Adobe CMap 字符映射：Adobe 版权，按该目录许可证再分发。<a href="vendor/pdfjs/cmaps/LICENSE">cmaps/LICENSE</a></li>
+  <li>Liberation 字体：GPL v2，并带字体例外。<a href="vendor/pdfjs/standard_fonts/LICENSE_LIBERATION">LICENSE_LIBERATION</a></li>
+  <li>Foxit 字体：BSD 风格声明，版权为 PDFium / Foxit。<a href="vendor/pdfjs/standard_fonts/LICENSE_FOXIT">LICENSE_FOXIT</a></li>
+  <li>OpenJPEG：BSD 风格许可证。<a href="vendor/pdfjs/wasm/LICENSE_OPENJPEG">LICENSE_OPENJPEG</a>，<a href="vendor/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG">LICENSE_PDFJS_OPENJPEG</a></li>
+  <li>QCMS：MIT 风格许可证。<a href="vendor/pdfjs/wasm/LICENSE_QCMS">LICENSE_QCMS</a>，<a href="vendor/pdfjs/wasm/LICENSE_PDFJS_QCMS">LICENSE_PDFJS_QCMS</a></li>
+  <li>JBIG2：BSD 风格声明。<a href="vendor/pdfjs/wasm/LICENSE_JBIG2">LICENSE_JBIG2</a>，<a href="vendor/pdfjs/wasm/LICENSE_PDFJS_JBIG2">LICENSE_PDFJS_JBIG2</a></li>
+  </ul>
+</li>
+<li><b>fflate 0.8.4</b>：读写 ZIP。MIT。<a href="vendor/fflate/LICENSE">许可证</a></li>
+<li><b>opencc-js 1.4.2</b>：繁体转简体。MIT 和 Apache-2.0。<a href="vendor/opencc/LICENSE">许可证</a>，<a href="vendor/opencc/THIRD_PARTY_LICENSES.md">词典来源</a></li>
+<li><b>Transformers.js 4.3.2</b>：运行语音模型。Apache-2.0。2026-12-24 修改：把 <code>from"onnxruntime-web/webgpu"</code> 和 <code>from"onnxruntime-common"</code> 都改成 <code>from"../onnxruntime/ort.webgpu.bundle.min.mjs"</code>，好让本站直接加载。修改后的文件开头有一行英文说明。重现这处修改的步骤在仓库的 <code>scripts/vendor.sh</code>。上游对应版本源码：<a href="https://github.com/huggingface/transformers.js/tree/4.3.2">transformers.js 标签 4.3.2</a>。2026-12-24 打开后，仓库根目录的 <code>package.json</code> 是单体仓库文件，版本写成 0.0.1，对不上库版本；同一标签下 <a href="https://github.com/huggingface/transformers.js/blob/4.3.2/packages/transformers/package.json">packages/transformers/package.json</a> 的名称是 <code>@huggingface/transformers</code>，版本是 4.3.2，与本站所用版本一致。<a href="vendor/transformers/LICENSE">许可证</a></li>
+<li><b>ONNX Runtime Web 1.31.0-dev.20260914</b>：运行语音模型。MIT。wasm 文件经 gzip 后改名为 <code>.gzbin</code>，页面再解开。<a href="vendor/onnxruntime/LICENSE">许可证</a>，<a href="vendor/onnxruntime/ThirdPartyNotices.txt">第三方声明</a></li>
+<li><b>语音模型</b>：不在本站文件里。使用转文字时，由你的浏览器自己从魔搭或 Hugging Face 下载。本站不分发这些模型权重。
+  <ul>
+  <li>原模型 <a href="https://huggingface.co/openai/whisper-base">openai/whisper-base</a>：Apache-2.0。转换仓库 <a href="https://huggingface.co/onnx-community/whisper-base">onnx-community/whisper-base</a>：2026-12-24 查阅，Hugging Face 与魔搭都声明 Apache-2.0。</li>
+  <li>原模型 <a href="https://huggingface.co/openai/whisper-small">openai/whisper-small</a>：Apache-2.0。转换仓库 <a href="https://huggingface.co/onnx-community/whisper-small">onnx-community/whisper-small</a>：2026-12-24 查阅，Hugging Face 和魔搭都没有声明许可证。不能据此写成已经沿用原模型的 Apache-2.0。</li>
+  <li>原模型 <a href="https://huggingface.co/openai/whisper-large-v3-turbo">openai/whisper-large-v3-turbo</a>：MIT。转换仓库 <a href="https://huggingface.co/onnx-community/whisper-large-v3-turbo">onnx-community/whisper-large-v3-turbo</a>：2026-12-24 查阅，Hugging Face 和魔搭都没有声明许可证。不能据此写成已经沿用原模型的 MIT。</li>
+  </ul>
+</li>
+</ul></main></body></html>
