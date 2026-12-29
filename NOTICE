@@ -1,0 +1,14 @@
+不充会员工具箱
+Copyright 2026 The 不充会员工具箱 contributors
+
+本仓库里我们自己写的页面、脚本和文档，按 Apache License 2.0 提供。全文见 LICENSE。
+
+site/vendor/ 里的第三方库没有改用 Apache-2.0，仍按它们原来的许可证提供。各库的许可证原文在对应目录中。名称、版本、修改说明和附属组件见 site/licenses.html。
+
+其中：
+- Mediabunny 和 @mediabunny/mp3-encoder 使用 MPL-2.0。
+- mp3-encoder 内含的 LAME 3.100 使用 LGPL v2。LGPL 全文见 site/vendor/mediabunny/COPYING。
+- PDF.js 使用 Apache-2.0。它附带的 Adobe CMap、Liberation 字体、Foxit 字体、OpenJPEG、QCMS 和 JBIG2 使用各自目录中的许可证。
+- Transformers.js 使用 Apache-2.0。本站改过它的两处引用路径，修改说明写在该文件开头。
+
+语音模型不随本仓库分发。使用者自己从魔搭或 Hugging Face 下载。

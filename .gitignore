@@ -1,0 +1,6 @@
+_tmp/
+log/
+test/node_modules/
+.DS_Store
+out/
+__pycache__/
